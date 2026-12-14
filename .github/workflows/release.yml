@@ -12,14 +12,14 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0 # Disable shallow checkout
-    - uses: ./.github/actions/setup-go
+    - uses: $/.github/actions/setup-go
     - run: go run . --help > cli-reference.txt
     # Draft the release with GitHub's generated notes (merged PRs since the previous tag),
     # to edit before publishing. charon's testutil/genchangelog doesn't exist in this repo.
-    - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+    - uses: softprops/action-gh-release@v3.0.3
       with:
         draft: true
         files: cli-reference.txt
