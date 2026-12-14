@@ -4,6 +4,13 @@ updates:
   directory: "/"
   schedule:
     interval: "weekly"
+  # Third-party versions wait 7 days before adoption; Obol's own modules don't.
+  # Security updates ignore cooldown.
+  cooldown:
+    default-days: 7
+    exclude:
+      - "github.com/obolnetwork/*"
+      - "github.com/ObolNetwork/*"
   allow:
   # Update indirect dependencies too: the direct-only default left most of the
   # module graph behind (209 of 419 modules were outdated in October 2026).
@@ -23,6 +30,8 @@ updates:
   directory: "/"
   schedule:
     interval: "weekly"
+  cooldown:
+    default-days: 7
   groups:
     docker-dependencies:
       patterns:
@@ -33,6 +42,8 @@ updates:
     - "/.github/actions/setup-go"
   schedule:
     interval: "weekly"
+  cooldown:
+    default-days: 7
   groups:
     github-actions:
       patterns:

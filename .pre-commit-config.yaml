@@ -15,7 +15,7 @@ repos:
     rev: v0.0.3
     hooks:
       - id: check-go-version
-        args: [ -v=go1.22 ] # Only check minor version locally
+        args: [ -v=go1.27 ] # Only check minor version locally
         pass_filenames: false
         additional_dependencies: [ packaging ]
       - id: check-licence-header
@@ -42,7 +42,7 @@ repos:
   # Then run code validators (on the formatted code)
 
   - repo: https://github.com/golangci/golangci-lint # See .golangci.yml for config
-    rev: v1.56.2
+    rev: v2.14.0
     hooks:
       - id: golangci-lint
 
@@ -53,11 +53,6 @@ repos:
         language: script
         entry: .pre-commit/run_tests.sh
         types: [ file, go ]
-      - id: run-buf
-        name: run-buf
-        language: script
-        entry: .pre-commit/run_buf.sh
-        types: [ file, proto ]
       - id: run-regexp
         name: run-regexp
         language: script
