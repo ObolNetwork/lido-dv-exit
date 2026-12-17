@@ -12,8 +12,6 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v7.0.1
-        with:
-          ssh-key: ${{ secrets.DEPLOY_KEY }}
       - uses: $/.github/actions/setup-go
       # govulncheck is a go.mod tool dependency, so go.sum pins it.
       - run: go tool govulncheck -show=traces -test ./...
