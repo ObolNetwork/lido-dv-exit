@@ -16,6 +16,8 @@ jobs:
   build-docker:
     name: Build Docker Image (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
+    # DOCKERHUB_TOKEN is in this environment. Only main and v* tags can use it.
+    environment: production
     strategy:
       matrix:
         include:
@@ -73,6 +75,7 @@ jobs:
   merge:
     name: Merge Docker Image Manifests
     runs-on: ubuntu-24.04
+    environment: production
     needs: build-docker
     steps:
     - uses: actions/checkout@v7.0.1
