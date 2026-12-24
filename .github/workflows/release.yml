@@ -19,7 +19,7 @@ jobs:
     - run: go run . --help > cli-reference.txt
     # Draft the release with GitHub's generated notes (merged PRs since the previous tag),
     # to edit before publishing. charon's testutil/genchangelog doesn't exist in this repo.
-    - uses: softprops/action-gh-release@v3.0.3
+    - uses: softprops/action-gh-release@v3.0.6
       with:
         draft: true
         files: cli-reference.txt
